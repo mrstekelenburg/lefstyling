@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEF Styling | Interieur en persoonlijke styling | Ede</title>
+<meta name="description" content="Wendy Franken helpt je graag met stylen. Interieurstyling door simpele veranderingen die een groot verschil maken. Persoonlijke styling door make-up, kleding en haarstijl op elkaar af te stemmen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --greige:#B5AD9F;
+  --greige-soft:#CFC9BD;
+  --greige-pale:#E8E4DC;
+  --paper:#F5F2EC;
+  --greige-deep:#8F8678;
+  --greige-dark:#6E6759;
+  --ink:#34302A;
+  --ink-soft:#6B655B;
+  --ink-faint:#9A938A;
+  --night:#2C2925;
+  --serif:'Fraunces',serif;
+  --sans:'Hanken Grotesk',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-weight:300;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--greige);color:#fff}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4vw;transition:.35s}
+nav.solid{background:rgba(245,242,236,.94);backdrop-filter:blur(10px);padding:.7rem 4vw;box-shadow:0 1px 0 rgba(52,48,42,.08)}
+.logo{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.logo img{width:46px;height:46px;border-radius:3px;transition:.35s}
+nav.solid .logo img{width:38px;height:38px}
+.logo span{font-family:var(--serif);font-weight:400;font-size:1.2rem;letter-spacing:.24em;color:var(--ink)}
+nav.on-photo:not(.solid) .logo span{color:#fff}
+nav.on-photo:not(.solid) .logo img{box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.nav-menu{display:flex;gap:2.3rem;list-style:none}
+.nav-menu a{font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);transition:color .2s}
+nav.on-photo:not(.solid) .nav-menu a{color:rgba(255,255,255,.88)}
+.nav-menu a:hover{color:var(--greige-deep)}
+nav.on-photo:not(.solid) .nav-menu a:hover{color:#fff}
+.nav-btn{font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#fff;background:var(--greige-deep);padding:.7rem 1.5rem;border-radius:99px;transition:background .25s}
+.nav-btn:hover{background:var(--greige-dark)}
+.burger{display:none;background:none;border:0;cursor:pointer;width:34px;height:30px;position:relative;z-index:300}
+.burger span{position:absolute;left:4px;right:4px;height:2px;background:var(--ink);transition:.3s}
+nav.on-photo:not(.solid) .burger span{background:#fff}
+.burger.open span{background:var(--ink)}
+.burger span:nth-child(1){top:8px}.burger span:nth-child(2){top:15px}.burger span:nth-child(3){top:22px}
+.burger.open span:nth-child(1){top:15px;transform:rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){top:15px;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;background:var(--paper);z-index:250;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.7rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{font-family:var(--serif);font-size:1.7rem;text-decoration:none;color:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--greige)}
+.hero-bg{position:absolute;inset:0;background:url('https://static.wixstatic.com/media/292cca_ca2a4449a7c849cfb9920620986a6b47~mv2.jpg') center/cover no-repeat;transform:scale(1.06);animation:heroZoom 14s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hero-bg{animation:none;transform:none}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(44,41,37,.78) 0%,rgba(110,103,89,.28) 50%,rgba(181,173,159,.12) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:0 4vw 7.5rem}
+.hero-kicker{font-size:.78rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:1.4rem}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,8.5vw,6.8rem);line-height:1.02;color:#fff;letter-spacing:-.01em;margin-bottom:1.6rem}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--greige-soft)}
+.hero-sub{font-size:clamp(.95rem,1.4vw,1.12rem);color:rgba(255,255,255,.85);max-width:520px;margin-bottom:2.4rem;line-height:1.7}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:1rem 2.1rem;border-radius:99px;transition:.25s;cursor:pointer;border:0}
+.btn-fill{background:var(--paper);color:var(--ink)}
+.btn-fill:hover{background:var(--greige);color:#fff}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px #fff;background:rgba(255,255,255,.1)}
+.btn-greige{background:var(--greige-deep);color:#fff}
+.btn-greige:hover{background:var(--greige-dark)}
+
+/* marquee */
+.marquee{background:var(--greige);overflow:hidden;padding:1.05rem 0;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:slide 32s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+.marquee span{font-family:var(--serif);font-style:italic;font-size:1rem;color:#fff;padding:0 1.6rem;display:inline-flex;align-items:center;gap:3.2rem}
+.marquee span::after{content:'\2726';font-style:normal;font-size:.65rem;color:rgba(255,255,255,.55)}
+
+/* shared */
+.wrap{max-width:1200px;margin:0 auto;padding:0 4vw}
+.kicker{font-size:.74rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--greige-deep);margin-bottom:1.1rem}
+.h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.08;letter-spacing:-.01em}
+.h2 em{font-style:italic}
+.lead{font-size:1.02rem;color:var(--ink-soft);line-height:1.8}
+
+/* over mij */
+.over{padding:8.5rem 0 7rem}
+.over-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
+.over-photo{position:relative}
+.over-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.over-photo::before{content:'';position:absolute;top:1.4rem;left:-1.4rem;right:1.4rem;bottom:-1.4rem;border:1px solid var(--greige-soft);border-radius:2px;z-index:-1}
+.over-badge{position:absolute;bottom:-1.6rem;right:-.8rem;background:var(--paper);border:1px solid var(--greige-soft);border-radius:99px;padding:.85rem 1.5rem;font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--greige-dark);box-shadow:0 12px 32px rgba(52,48,42,.1)}
+.over-text p{font-size:.99rem;color:var(--ink-soft);line-height:1.85;margin-bottom:1.15rem}
+.over-text p strong{font-weight:600;color:var(--ink)}
+.over-sign{font-family:var(--serif);font-style:italic;font-size:2rem;color:var(--ink);margin-top:1.6rem}
+.over-list{margin:1.8rem 0 0;display:grid;gap:.7rem}
+.over-list li{list-style:none;display:flex;gap:.85rem;font-size:.95rem;color:var(--ink-soft)}
+.over-list li::before{content:'\2726';color:var(--greige);font-size:.7rem;line-height:1.9;flex-shrink:0}
+
+/* diensten */
+.diensten{background:var(--greige-pale);padding:7.5rem 0 8rem}
+.diensten-head{max-width:680px;margin-bottom:4rem}
+.d-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,5vw,5rem);align-items:center;padding:3.5rem 0}
+.d-row + .d-row{border-top:1px solid var(--greige-soft)}
+.d-row.flip .d-media{order:2}
+.d-media{position:relative;overflow:hidden;border-radius:2px}
+.d-media img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.6,.2,1)}
+.d-row:hover .d-media img{transform:scale(1.045)}
+.d-num{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--greige-deep);margin-bottom:.7rem}
+.d-title{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,2.8vw,2.4rem);line-height:1.15;margin-bottom:1.1rem}
+.d-text{font-size:.96rem;color:var(--ink-soft);line-height:1.85;margin-bottom:1.4rem}
+.d-items{margin:0 0 1.7rem;display:grid;gap:.55rem}
+.d-items li{list-style:none;display:flex;gap:.85rem;font-size:.93rem;color:var(--ink-soft)}
+.d-items li::before{content:'';width:18px;height:1px;background:var(--greige-deep);margin-top:.8em;flex-shrink:0}
+.d-price{display:inline-flex;align-items:baseline;gap:.6rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+.d-price b{font-family:var(--serif);font-weight:400;font-size:1.6rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+
+/* werkwijze */
+.werk{padding:8rem 0}
+.werk-head{text-align:center;max-width:640px;margin:0 auto 4.5rem}
+.werk-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,4rem)}
+.werk-col{background:#fff;border:1px solid var(--greige-soft);border-radius:4px;padding:clamp(1.8rem,3.5vw,3rem)}
+.werk-col-tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--greige);padding:.45rem 1rem;border-radius:99px;margin-bottom:1.4rem}
+.werk-col h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;margin-bottom:1.8rem}
+.w-step{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;padding:1.15rem 0;border-top:1px solid var(--greige-pale)}
+.w-step:last-of-type{padding-bottom:0}
+.w-dot{width:30px;height:30px;border-radius:50%;border:1px solid var(--greige-soft);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-size:.85rem;color:var(--greige-deep);flex-shrink:0;margin-top:2px}
+.w-step p{font-size:.92rem;color:var(--ink-soft);line-height:1.7}
+.werk-extra{margin-top:1.8rem;padding:1.1rem 1.3rem;background:var(--greige-pale);border-radius:4px;font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--greige-dark);line-height:1.6}
+
+/* fotos */
+.fotos{background:var(--night);padding:7.5rem 0 8rem;color:#fff}
+.fotos .kicker{color:var(--greige-soft)}
+.fotos-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.fotos-head .h2{color:#fff}
+.fotos-head p{color:rgba(255,255,255,.6);max-width:380px;font-size:.95rem;line-height:1.75}
+.foto-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.foto{position:relative;overflow:hidden;border-radius:3px;background:#3a362f}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.6,.2,1)}
+.foto:hover img{transform:scale(1.05)}
+.foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1.3rem .95rem;background:linear-gradient(to top,rgba(30,27,23,.8),transparent);font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.92);opacity:0;transform:translateY(8px);transition:.4s}
+.foto:hover figcaption{opacity:1;transform:none}
+.f1{grid-column:span 7;aspect-ratio:16/11}
+.f2{grid-column:span 5}
+.f3{grid-column:span 4;aspect-ratio:1}
+.f4{grid-column:span 4;aspect-ratio:1}
+.f5{grid-column:span 4;aspect-ratio:1}
+.fotos-cta{margin-top:3rem;display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.fotos-cta p{font-size:.92rem;color:rgba(255,255,255,.55)}
+.btn-light-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn-light-line:hover{box-shadow:inset 0 0 0 1.5px #fff}
+
+/* quotes */
+.quotes{padding:8rem 0;background:var(--greige)}
+.quotes .kicker{color:#fff}
+.quotes-head{text-align:center;margin-bottom:3.8rem}
+.quotes-head .h2{color:#fff}
+.quotes-head .h2 em{color:var(--night)}
+.quote-stage{max-width:840px;margin:0 auto;text-align:center;min-height:300px;position:relative}
+.quote-item{position:absolute;inset:0;opacity:0;transition:opacity .7s;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;pointer-events:none}
+.quote-item.active{opacity:1;pointer-events:auto}
+.quote-mark{font-family:var(--serif);font-size:4.5rem;line-height:.6;color:#fff;margin-bottom:1.4rem}
+.quote-item blockquote{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(1.15rem,2.3vw,1.6rem);line-height:1.55;color:#fff;margin-bottom:1.8rem}
+.quote-name{font-size:.76rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--night)}
+.quote-name small{display:block;margin-top:.4rem;font-weight:400;letter-spacing:.1em;color:rgba(44,41,37,.6);text-transform:none;font-size:.78rem}
+.quote-dots{display:flex;justify-content:center;gap:.65rem;margin-top:1.5rem}
+.quote-dots button{width:9px;height:9px;border-radius:50%;border:1px solid #fff;background:transparent;cursor:pointer;padding:0;transition:.25s}
+.quote-dots button.active{background:#fff}
+
+/* prijzen */
+.prijzen{background:var(--paper);padding:7.5rem 0 8rem}
+.prijzen-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2.5rem,6vw,6rem)}
+.prijzen-side{position:sticky;top:110px;align-self:start}
+.prijzen-side .lead{margin-top:1.2rem;font-size:.96rem}
+.prijs-conditions{margin-top:2.2rem;display:grid;gap:1rem}
+.prijs-cond{display:flex;gap:1rem;align-items:flex-start}
+.prijs-cond-ic{width:34px;height:34px;border-radius:50%;background:var(--greige-pale);border:1px solid var(--greige-soft);display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--greige-dark);flex-shrink:0}
+.prijs-cond p{font-size:.88rem;color:var(--ink-soft);line-height:1.6}
+.prijs-cond p strong{font-weight:600;color:var(--ink)}
+.menu{background:#fff;border:1px solid var(--greige-soft);border-radius:4px;padding:clamp(1.6rem,3.5vw,3rem)}
+.menu-row{padding:1.5rem 0;border-top:1px solid var(--greige-pale)}
+.menu-row:first-child{border-top:0;padding-top:0}
+.menu-row:last-child{padding-bottom:0}
+.menu-line{display:flex;align-items:baseline;gap:1rem;margin-bottom:.5rem}
+.menu-name{font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--ink);white-space:nowrap}
+.menu-leader{flex:1;border-bottom:1.5px dotted var(--greige-soft);transform:translateY(-5px)}
+.menu-price{font-family:var(--serif);font-weight:400;font-size:1.2rem;color:var(--greige-dark);white-space:nowrap}
+.menu-price small{font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-right:.4rem}
+.menu-desc{font-size:.9rem;color:var(--ink-soft);line-height:1.7;max-width:520px}
+
+/* contact */
+.contact{padding:8rem 0 7.5rem;background:var(--greige-pale)}
+.contact-grid{display:grid;grid-template-columns:6fr 5fr;gap:clamp(2.5rem,6vw,6rem)}
+.contact-left .lead{margin:1.2rem 0 2.4rem;max-width:460px}
+.c-form{display:grid;gap:1.1rem}
+.c-field label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.45rem}
+.c-field input,.c-field textarea{width:100%;font-family:var(--sans);font-size:.95rem;font-weight:300;color:var(--ink);background:#fff;border:1px solid var(--greige-soft);border-radius:3px;padding:.85rem 1rem;transition:border-color .2s;resize:vertical}
+.c-field input:focus,.c-field textarea:focus{outline:none;border-color:var(--greige-deep)}
+.c-2col{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.c-form .btn{justify-self:start;margin-top:.4rem}
+.c-note{font-size:.82rem;color:var(--ink-faint);margin-top:.4rem}
+.contact-card{background:var(--night);color:#fff;border-radius:4px;padding:clamp(1.8rem,3.5vw,2.8rem);align-self:start;position:sticky;top:110px}
+.contact-card h3{font-family:var(--serif);font-weight:400;font-size:1.55rem;margin-bottom:1.6rem}
+.cc-row{display:flex;gap:1rem;align-items:flex-start;padding:.85rem 0;border-top:1px solid rgba(255,255,255,.1)}
+.cc-row:first-of-type{border-top:0;padding-top:0}
+.cc-label{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);width:86px;flex-shrink:0;padding-top:.2rem}
+.cc-val{font-size:.94rem;color:rgba(255,255,255,.88);line-height:1.6}
+.cc-val a{color:var(--greige-soft);text-decoration:none}
+.cc-val a:hover{text-decoration:underline}
+.cc-small{margin-top:1.6rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.1);font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.9}
+.cc-small a{color:rgba(255,255,255,.65)}
+
+/* footer */
+footer{background:var(--night);color:#fff;padding:4.5rem 0 2.2rem;border-top:1px solid rgba(255,255,255,.07)}
+.foot-grid{display:flex;justify-content:space-between;gap:3rem;flex-wrap:wrap;margin-bottom:3rem}
+.foot-brand{display:flex;gap:1.2rem;align-items:flex-start}
+.foot-brand img{width:64px;height:64px;border-radius:4px}
+.foot-logo{font-family:var(--serif);font-size:1.45rem;letter-spacing:.24em;margin-bottom:.7rem}
+.foot-tag{font-size:.88rem;color:rgba(255,255,255,.5);max-width:280px;line-height:1.75}
+.foot-nav{display:flex;gap:3.5rem;flex-wrap:wrap}
+.foot-col h4{font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1rem}
+.foot-col a{display:block;font-size:.9rem;color:rgba(255,255,255,.65);text-decoration:none;padding:.28rem 0;transition:color .2s}
+.foot-col a:hover{color:var(--greige-soft)}
+.foot-base{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.08);font-size:.78rem;color:rgba(255,255,255,.35)}
+.foot-base a{color:rgba(255,255,255,.5);text-decoration:none}
+.foot-base a:hover{color:#fff}
+
+/* responsive */
+@media (max-width:980px){
+  .nav-menu,.nav-btn{display:none}
+  .burger{display:block}
+  .over-grid,.werk-grid,.prijzen-grid,.contact-grid{grid-template-columns:1fr}
+  .d-row{grid-template-columns:1fr;gap:1.8rem}
+  .d-row.flip .d-media{order:0}
+  .d-media img{aspect-ratio:16/11}
+  .prijzen-side,.contact-card{position:static}
+  .f1{grid-column:span 12}
+  .f2{grid-column:span 12;aspect-ratio:16/10}
+  .f3,.f4,.f5{grid-column:span 4}
+  .over-photo{max-width:440px}
+}
+@media (max-width:600px){
+  .f3,.f4,.f5{grid-column:span 12;aspect-ratio:16/11}
+  .c-2col{grid-template-columns:1fr}
+  .hero-inner{padding-bottom:5.5rem}
+  .quote-stage{min-height:400px}
+  .foot-brand{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav" class="on-photo">
+  <a href="#top" class="logo">
+    <img src="https://static.wixstatic.com/media/292cca_2c3d65cb17824c218d844899d0db7b0a~mv2.png" alt="LEF Styling logo">
+    <span>LEF STYLING</span>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#over-mij">Over mij</a></li>
+    <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#werkwijze">Werkwijze</a></li>
+    <li><a href="#fotos">Foto's</a></li>
+    <li><a href="#prijzen">Prijzen</a></li>
+    <li><a href="#klanten">Klanten</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Afspraak maken</a>
+  <button class="burger" id="burger" aria-label="Menu openen"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#over-mij">Over mij</a>
+  <a href="#diensten">Diensten</a>
+  <a href="#werkwijze">Werkwijze</a>
+  <a href="#fotos">Foto's</a>
+  <a href="#prijzen">Prijzen</a>
+  <a href="#klanten">Klanten</a>
+  <a href="#contact" style="color:var(--greige-deep)">Afspraak maken</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <p class="hero-kicker">Interieur en persoonlijke styling, Ede</p>
+    <h1>Styling advies<br><em>op maat</em></h1>
+    <p class="hero-sub">Het liefst door een aantal simpele veranderingen die een groot verschil maken. In je interieur, je garderobe en je uitstraling.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-fill">Vrijblijvend intakegesprek</a>
+      <a href="#diensten" class="btn btn-ghost">Bekijk de diensten</a>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Interieuradvies</span><span>Styling en restyling</span><span>Kledingadvies</span><span>Make-up en haaradvies</span><span>Personal shopping</span><span>Verkoopstyling</span>
+  </div>
+</div>
+
+<!-- OVER MIJ -->
+<section class="over" id="over-mij">
+  <div class="wrap">
+    <div class="over-grid">
+      <div class="over-photo rv">
+        <img src="https://static.wixstatic.com/media/292cca_a25497d74468425ea541241342652cf0~mv2.jpg" alt="Wendy Franken van LEF Styling">
+        <div class="over-badge">Stylen zit me in het bloed</div>
+      </div>
+      <div class="over-text rv">
+        <p class="kicker">Even voorstellen</p>
+        <h2 class="h2" style="margin-bottom:1.6rem">Hallo, ik ben<br><em>Wendy Franken</em></h2>
+        <p>Ik help je graag met stylen. Ik heb de modevakschool gedaan en stylen zit me in het bloed. De laatste jaren heb ik een winkel gehad, <strong>LEF mixstore</strong>, waar ik met ingebrachte meubels en woonaccessoires mooie sfeertjes heb gemaakt.</p>
+        <p>Nu is het tijd om jou te helpen.</p>
+        <ul class="over-list">
+          <li>Lukt het maar niet je woonkamer, slaapkamer of andere ruimte te stylen of restylen? Ik kan je huis (her)inrichten met je huidige of nieuwe meubels en woonaccessoires.</li>
+          <li>Staat je huis te koop? Ik zorg voor een optimale presentatie.</li>
+          <li>Sta je voor je kledingkast en weet je niet wat je aanmoet? Ik zorg voor overzicht, basissets en verrassende combinaties waarmee je er voor elke gelegenheid stralend uitziet.</li>
+          <li>Ook geef ik persoonlijk styling advies door make-up, kleding en haarkleur zo op elkaar af te stemmen dat het past bij jouw karakter.</li>
+        </ul>
+        <p class="over-sign">Wendy</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIENSTEN -->
+<section class="diensten" id="diensten">
+  <div class="wrap">
+    <div class="diensten-head rv">
+      <p class="kicker">Diensten</p>
+      <h2 class="h2">Van interieur tot<br><em>complete uitstraling</em></h2>
+    </div>
+
+    <div class="d-row rv">
+      <div class="d-media">
+        <img src="https://static.wixstatic.com/media/292cca_ee68a12597664447befdaabb566b6ed8~mv2.jpg" alt="Interieuradvies rapport van LEF Styling" loading="lazy">
+      </div>
+      <div>
+        <p class="d-num">no. 01</p>
+        <h3 class="d-title">Interieuradvies</h3>
+        <p class="d-text">Tijdens de intake bij jou thuis vertel jij al je wensen. We gaan samen door de ruimtes die je wilt stylen of restylen. Ik maak foto's en aantekeningen. Hiermee maak ik een advies op maat, inclusief een moodboard, dat ik persoonlijk bij je langs breng en toelicht.</p>
+        <p class="d-price"><span>Vanaf</span><b>&euro; 195,-</b></p>
+      </div>
+    </div>
+
+    <div class="d-row flip rv">
+      <div class="d-media">
+        <img src="https://static.wixstatic.com/media/292cca_d67287b260ef488ea062a6057bd02be7~mv2.jpg" alt="Moodboard interieurstyling" loading="lazy">
+      </div>
+      <div>
+        <p class="d-num">no. 02</p>
+        <h3 class="d-title">Styling en restyling van je interieur</h3>
+        <p class="d-text">Na een intakegesprek bij jou thuis maak ik een styling- of restylingplan, inclusief moodboard. Dit bespreken we in een vervolgafspraak. Afhankelijk van wat daaruit komt maken we afspraken over de verdere afwikkeling: meubels verplaatsen of bijkopen, een andere kleur op de muur, en meer.</p>
+        <ul class="d-items">
+          <li>Inclusief moodboard en stylingplan</li>
+          <li>Aankoop van meubels en woonaccessoires mogelijk, samen of door mij</li>
+          <li>Staat je huis te koop? Ik zorg voor een optimale presentatie</li>
+        </ul>
+        <p class="d-price"><span>Vanaf</span><b>&euro; 295,-</b></p>
+      </div>
+    </div>
+
+    <div class="d-row rv">
+      <div class="d-media">
+        <img src="https://static.wixstatic.com/media/292cca_0990908ab2794189872a7fbeda382058~mv2.jpg" alt="Wendy aan het werk" loading="lazy">
+      </div>
+      <div>
+        <p class="d-num">no. 03</p>
+        <h3 class="d-title">Kledingadvies en kledingkast</h3>
+        <p class="d-text">Na een uitgebreid intakegesprek weet ik welke kledingstijl echt bij jou past. Daarna krijg je advies:</p>
+        <ul class="d-items">
+          <li>Welke pasvormen en kleuren jou mooier maken</li>
+          <li>Met welke aanvulling op je garderobe je een kledingkast krijgt die je eindeloos kunt combineren</li>
+          <li>Je hoeft niet meer na te denken wat je iedere dag aandoet</li>
+          <li>Waardevolle adviezen voor het shoppen</li>
+        </ul>
+        <p class="d-text">Vind je het daarna nog lastig om je kledingkast zo in te richten dat je moeiteloos setjes samenstelt? Ik help je graag je kledingkast op te ruimen en opnieuw in te richten.</p>
+        <p class="d-price"><span>Vanaf</span><b>&euro; 125,-</b></p>
+      </div>
+    </div>
+
+    <div class="d-row flip rv">
+      <div class="d-media">
+        <img src="https://static.wixstatic.com/media/292cca_ec74a7c1387d4055bab65da77a7022ba~mv2.jpg" alt="Styling detail" loading="lazy">
+      </div>
+      <div>
+        <p class="d-num">no. 04</p>
+        <h3 class="d-title">Make-up, haaradvies en personal shopping</h3>
+        <p class="d-text">Iedereen heeft een eigen persoonlijkheid. Die straal je uit door de kleding die je draagt, maar ook door je make-up en je haardracht. Welke kleur lipstick, je mascara, hoe je haar zit en welke kleur het heeft bepalen hoe jij overkomt. Ik zorg ervoor dat het hele plaatje klopt!</p>
+        <p class="d-text">Daarnaast ga ik graag met of voor je winkelen om de juiste combinaties aan te schaffen: meubels, woonaccessoires of kleding met bijpassende schoenen en accessoires. In geval van kleding altijd samen met jou.</p>
+        <p class="d-price"><span>Make-up en haaradvies al voor</span><b>&euro; 65,-</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WERKWIJZE -->
+<section class="werk" id="werkwijze">
+  <div class="wrap">
+    <div class="werk-head rv">
+      <p class="kicker">Werkwijze</p>
+      <h2 class="h2">Persoonlijk, altijd<br><em>bij jou thuis</em></h2>
+    </div>
+    <div class="werk-grid">
+      <div class="werk-col rv">
+        <span class="werk-col-tag">Interieuradvies</span>
+        <h3>Stap voor stap naar een interieur dat klopt</h3>
+        <div class="w-step"><div class="w-dot">1</div><p>Vrijblijvend intakegesprek bij jou thuis waarin we jouw wensen bespreken</p></div>
+        <div class="w-step"><div class="w-dot">2</div><p>Moodboard</p></div>
+        <div class="w-step"><div class="w-dot">3</div><p>Analyse van jouw wensen en uitleg van mijn gemaakte keuzes</p></div>
+        <div class="w-step"><div class="w-dot">4</div><p>Voorstel voor materialen en kleurgebruik</p></div>
+        <div class="w-step"><div class="w-dot">5</div><p>Voorstel voor meubels en accessoires, met shoplijst</p></div>
+        <div class="w-step"><div class="w-dot">6</div><p>Verlichtingsplan</p></div>
+        <div class="werk-extra">Als je wilt kan ik het aankoopproces overnemen. Daarna help ik met het afmaken van de styling.</div>
+      </div>
+      <div class="werk-col rv">
+        <span class="werk-col-tag">Kledingadvies</span>
+        <h3>Van garderobe-twijfel naar moeiteloos combineren</h3>
+        <div class="w-step"><div class="w-dot">1</div><p>Vrijblijvend intakegesprek bij jou thuis waarin we jouw persoonlijkheid, je huidige kleding- en levensstijl bespreken</p></div>
+        <div class="w-step"><div class="w-dot">2</div><p>Ik kijk wat er in je garderobe ontbreekt en welk budget er nodig is om dat aan te vullen</p></div>
+        <div class="w-step"><div class="w-dot">3</div><p>Uitleg van mijn gemaakte keuzes</p></div>
+        <div class="w-step"><div class="w-dot">4</div><p>Voorstel voor een kledingstijl die echt bij jou past</p></div>
+        <div class="w-step"><div class="w-dot">5</div><p>Voorstel voor aanvulling, met shoplijst</p></div>
+        <div class="werk-extra">Als je wilt kan ik je bij de aankoop begeleiden.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOTO'S -->
+<section class="fotos" id="fotos">
+  <div class="wrap">
+    <div class="fotos-head rv">
+      <div>
+        <p class="kicker">Foto's</p>
+        <h2 class="h2">Projecten en<br><em>moodboards</em></h2>
+      </div>
+      <p>Een impressie van gerealiseerde projecten en de moodboards waarmee elk advies begint.</p>
+    </div>
+    <div class="foto-grid">
+      <figure class="foto f1 rv">
+        <img src="https://static.wixstatic.com/media/292cca_faf93810cfcd48bb96a1bcc39f438f82~mv2.jpg" alt="Gestylede woonkamer" loading="lazy">
+        <figcaption>Woonkamer</figcaption>
+      </figure>
+      <figure class="foto f2 rv">
+        <img src="https://static.wixstatic.com/media/292cca_d67287b260ef488ea062a6057bd02be7~mv2.jpg" alt="Moodboard" loading="lazy">
+        <figcaption>Moodboard</figcaption>
+      </figure>
+      <figure class="foto f3 rv">
+        <img src="https://static.wixstatic.com/media/292cca_ec74a7c1387d4055bab65da77a7022ba~mv2.jpg" alt="Stylingproject" loading="lazy">
+        <figcaption>Project</figcaption>
+      </figure>
+      <figure class="foto f4 rv">
+        <img src="https://static.wixstatic.com/media/292cca_0cc001a61c154c288384f65d0da0c736~mv2.jpg" alt="Stylingproject" loading="lazy">
+        <figcaption>Project</figcaption>
+      </figure>
+      <figure class="foto f5 rv">
+        <img src="https://static.wixstatic.com/media/292cca_aae377ec1cc84465a18022905ece6f18~mv2.jpg" alt="Stylingproject" loading="lazy">
+        <figcaption>Project</figcaption>
+      </figure>
+    </div>
+    <div class="fotos-cta rv">
+      <a href="https://www.instagram.com/lef_styling" target="_blank" rel="noopener" class="btn btn-light-line">Meer op Instagram</a>
+      <p>Volg @lef_styling voor nieuwe projecten en inspiratie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KLANTEN -->
+<section class="quotes" id="klanten">
+  <div class="wrap">
+    <div class="quotes-head rv">
+      <p class="kicker">Klanten zeggen...</p>
+      <h2 class="h2">Een dikke <em>tien</em></h2>
+    </div>
+    <div class="quote-stage rv" id="quoteStage">
+      <div class="quote-item active">
+        <div class="quote-mark">&ldquo;</div>
+        <blockquote>Wendy heeft mijn woonkamer, keuken en kantoor gerestyled. En ik ben super tevreden! Ik had niet verwacht dat het zo mooi kon worden. Ze wist na 1 bezoek bij mij thuis al precies wat ik mooi vind; ze heeft er ontzettend veel kijk op. Ik geef haar een dikke tien!</blockquote>
+        <p class="quote-name">Anita<small>Restyling woonkamer, keuken en kantoor</small></p>
+      </div>
+      <div class="quote-item">
+        <div class="quote-mark">&ldquo;</div>
+        <blockquote>Mijn kledingkast puilde uit. Wendy heeft ervoor gezorgd dat mijn kledingkast er weer overzichtelijk uitziet, een aantal basissets voor me samengesteld en me laten zien waar ik deze mee kan combineren. Ik heb nu meer keuze dan ik had verwacht. Bedankt Wendy!</blockquote>
+        <p class="quote-name">Hanneke<small>Kledingadvies en kledingkast</small></p>
+      </div>
+      <div class="quote-item">
+        <div class="quote-mark">&ldquo;</div>
+        <blockquote>Ik kreeg van vriendinnen te horen dat ik er zo "boos" uitzag, terwijl dat helemaal niet het geval was. Wendy heeft me geholpen met een kleuradvies voor mijn haar en make-up. Nu vinden ze dat ik een zachte en warme uitstraling heb. Zo fijn om te horen!</blockquote>
+        <p class="quote-name">Ineke<small>Make-up en haaradvies</small></p>
+      </div>
+      <div class="quote-item">
+        <div class="quote-mark">&ldquo;</div>
+        <blockquote>Ik ben echt verrast hoeveel groter de woonkamer is geworden, slechts door wat meubels en accessoires weg te halen en te verplaatsen. Ook de andere ruimtes komen nu zoveel beter tot hun recht. Werkelijk verbazingwekkend.</blockquote>
+        <p class="quote-name">Melis<small>Restyling interieur</small></p>
+      </div>
+      <div class="quote-item">
+        <div class="quote-mark">&ldquo;</div>
+        <blockquote>Wendy heeft mijn huiskamer gerestyled met de meubels die ik al had. Ik vind het heel bijzonder dat met een paar verschuivingen er meer rust en ruimte komt. Een aanbeveling waard voor iedereen die het zelf niet "ziet", net als ik.</blockquote>
+        <p class="quote-name">Ingrid<small>Restyling met bestaande meubels</small></p>
+      </div>
+    </div>
+    <div class="quote-dots" id="quoteDots"></div>
+  </div>
+</section>
+
+<!-- PRIJZEN -->
+<section class="prijzen" id="prijzen">
+  <div class="wrap">
+    <div class="prijzen-grid">
+      <div class="prijzen-side rv">
+        <p class="kicker">Diensten en prijzen</p>
+        <h2 class="h2">Helder en<br><em>vrijblijvend</em></h2>
+        <p class="lead">De eerste intake bij je thuis is altijd gratis en vrijblijvend. Verder werk ik op basis van een uurtarief van &euro; 65,-, waarbij ik na het eerste uur afrond op halve uren. De genoemde prijzen zijn vanaf-prijzen.</p>
+        <div class="prijs-conditions">
+          <div class="prijs-cond"><div class="prijs-cond-ic">&#10022;</div><p><strong>Gratis intake.</strong> Het eerste intakegesprek bij jou thuis is altijd gratis en vrijblijvend. Alleen buiten 15 km reken ik een reiskostenvergoeding.</p></div>
+          <div class="prijs-cond"><div class="prijs-cond-ic">&#10022;</div><p><strong>Reiskosten.</strong> Binnen 15 km vanaf mijn huisadres gratis. Daarbuiten &euro; 0,40 per km bij werk op basis van uurtarief.</p></div>
+          <div class="prijs-cond"><div class="prijs-cond-ic">&#10022;</div><p><strong>Inclusief BTW.</strong> Alle genoemde prijzen zijn inclusief BTW.</p></div>
+        </div>
+      </div>
+      <div class="menu rv">
+        <div class="menu-row">
+          <div class="menu-line"><span class="menu-name">Interieuradvies</span><span class="menu-leader"></span><span class="menu-price"><small>vanaf</small>&euro; 195,-</span></div>
+          <p class="menu-desc">Advies op maat na een intake bij jou thuis, inclusief moodboard, persoonlijk gebracht en toegelicht.</p>
+        </div>
+        <div class="menu-row">
+          <div class="menu-line"><span class="menu-name">Styling / restyling interieur</span><span class="menu-leader"></span><span class="menu-price"><small>vanaf</small>&euro; 295,-</span></div>
+          <p class="menu-desc">Volledig styling- of restylingplan inclusief moodboard, vervolgafspraak en afspraken over de verdere afwikkeling.</p>
+        </div>
+        <div class="menu-row">
+          <div class="menu-line"><span class="menu-name">Kledingadvies</span><span class="menu-leader"></span><span class="menu-price"><small>vanaf</small>&euro; 125,-</span></div>
+          <p class="menu-desc">Pasvormen, kleuren en aanvullingen waarmee je garderobe eindeloos combineerbaar wordt, plus shopadvies.</p>
+        </div>
+        <div class="menu-row">
+          <div class="menu-line"><span class="menu-name">Inrichting kledingkast</span><span class="menu-leader"></span><span class="menu-price"><small>vanaf</small>&euro; 125,-</span></div>
+          <p class="menu-desc">Opruimen en (her)inrichten van je kledingkast zodat je moeiteloos setjes samenstelt.</p>
+        </div>
+        <div class="menu-row">
+          <div class="menu-line"><span class="menu-name">Make-up / haaradvies</span><span class="menu-leader"></span><span class="menu-price">&euro; 65,-</span></div>
+          <p class="menu-desc">Make-up, haarkleur en haardracht afgestemd op jouw persoonlijkheid, zodat het hele plaatje klopt.</p>
+        </div>
+        <div class="menu-row">
+          <div class="menu-line"><span class="menu-name">Personal shopping</span><span class="menu-leader"></span><span class="menu-price">uurtarief</span></div>
+          <p class="menu-desc">Samen of voor jou winkelen: meubels, woonaccessoires of kleding met bijpassende schoenen en accessoires.</p>
+        </div>
+        <div class="menu-row">
+          <div class="menu-line"><span class="menu-name">Aankoop meubels / accessoires</span><span class="menu-leader"></span><span class="menu-price">uurtarief</span></div>
+          <p class="menu-desc">Volgt er uit het advies dat er iets (bij)gekocht moet worden? Dan kan ik dat voor je doen, of samen met jou, met tips waarop je moet letten.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-left rv">
+        <p class="kicker">Contact</p>
+        <h2 class="h2">Plan een vrijblijvend<br><em>intakegesprek</em></h2>
+        <p class="lead">Heb je een vraag of wil je een afspraak maken voor een vrijblijvend intakegesprek? Vul hieronder je gegevens in en ik neem zo snel mogelijk contact met je op.</p>
+        <form class="c-form" id="contactForm">
+          <div class="c-2col">
+            <div class="c-field"><label for="cf-name">Naam</label><input type="text" id="cf-name" name="naam" required></div>
+            <div class="c-field"><label for="cf-tel">Telefoon</label><input type="tel" id="cf-tel" name="telefoon"></div>
+          </div>
+          <div class="c-field"><label for="cf-mail">E-mail</label><input type="email" id="cf-mail" name="email" required></div>
+          <div class="c-field"><label for="cf-msg">Bericht</label><textarea id="cf-msg" name="bericht" rows="5" placeholder="Vertel kort waarmee ik je kan helpen..." required></textarea></div>
+          <button type="submit" class="btn btn-greige">Verzenden</button>
+          <p class="c-note" id="formNote">Je bericht wordt geopend in je e-mailprogramma, gericht aan info@lefstyling.nl.</p>
+        </form>
+      </div>
+      <div class="contact-card rv">
+        <h3>Contactgegevens</h3>
+        <div class="cc-row"><span class="cc-label">E-mail</span><span class="cc-val"><a href="mailto:info@lefstyling.nl">info@lefstyling.nl</a></span></div>
+        <div class="cc-row"><span class="cc-label">Telefoon</span><span class="cc-val"><a href="tel:+31613504280">06 - 13 50 42 80</a></span></div>
+        <div class="cc-row"><span class="cc-label">Adres</span><span class="cc-val">Catharinadaal 25<br>6715 KA Ede</span></div>
+        <div class="cc-row"><span class="cc-label">Social</span><span class="cc-val"><a href="https://www.instagram.com/lef_styling" target="_blank" rel="noopener">Instagram</a> &nbsp;&middot;&nbsp; <a href="https://www.facebook.com/LEFstyling" target="_blank" rel="noopener">Facebook</a></span></div>
+        <div class="cc-small">
+          KvK-nummer 64836991<br>
+          BTW-nummer NL855875793B01<br>
+          Rabobank NL95 RABO 0128 5059 82<br>
+          <a href="https://www.lefstyling.nl/_files/ugd/292cca_a787e0998c544edca59123cc2127c89b.pdf" target="_blank" rel="noopener">Algemene voorwaarden</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="https://static.wixstatic.com/media/292cca_2c3d65cb17824c218d844899d0db7b0a~mv2.png" alt="LEF Styling logo">
+        <div>
+          <p class="foot-logo">LEF STYLING</p>
+          <p class="foot-tag">Interieur en persoonlijke styling op maat door Wendy Franken. Simpele veranderingen, groot verschil.</p>
+        </div>
+      </div>
+      <div class="foot-nav">
+        <div class="foot-col">
+          <h4>Menu</h4>
+          <a href="#over-mij">Over mij</a>
+          <a href="#diensten">Diensten</a>
+          <a href="#werkwijze">Werkwijze</a>
+          <a href="#fotos">Foto's</a>
+        </div>
+        <div class="foot-col">
+          <h4>Meer</h4>
+          <a href="#prijzen">Diensten en prijzen</a>
+          <a href="#klanten">Klanten zeggen...</a>
+          <a href="#contact">Contact</a>
+          <a href="https://www.lefstyling.nl/_files/ugd/292cca_a787e0998c544edca59123cc2127c89b.pdf" target="_blank" rel="noopener">Algemene voorwaarden</a>
+        </div>
+        <div class="foot-col">
+          <h4>Volg LEF</h4>
+          <a href="https://www.instagram.com/lef_styling" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/LEFstyling" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; <a href="mailto:info@lefstyling.nl">Wendy Franken</a> | LEF Styling, Ede</span>
+      <span>Styling advies op maat</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>40)},{passive:true});
+
+const burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');mm.classList.toggle('open')});
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');mm.classList.remove('open')}));
+
+const mt=document.getElementById('marqueeTrack');
+mt.innerHTML+=mt.innerHTML;
+
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const items=[...document.querySelectorAll('.quote-item')];
+const dotsWrap=document.getElementById('quoteDots');
+let qi=0,qt;
+items.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.setAttribute('aria-label','Review '+(i+1));
+  if(i===0)b.classList.add('active');
+  b.addEventListener('click',()=>{go(i);restart()});
+  dotsWrap.appendChild(b);
+});
+const dots=[...dotsWrap.children];
+function go(i){
+  items[qi].classList.remove('active');dots[qi].classList.remove('active');
+  qi=i;
+  items[qi].classList.add('active');dots[qi].classList.add('active');
+}
+function restart(){clearInterval(qt);qt=setInterval(()=>go((qi+1)%items.length),7000)}
+restart();
+
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target;
+  const body='Naam: '+f.naam.value+'%0D%0ATelefoon: '+(f.telefoon.value||'-')+'%0D%0AE-mail: '+f.email.value+'%0D%0A%0D%0A'+encodeURIComponent(f.bericht.value);
+  location.href='mailto:info@lefstyling.nl?subject='+encodeURIComponent('Aanvraag intakegesprek via website')+'&body='+body;
+  document.getElementById('formNote').textContent='Bedankt voor je bericht! Je e-mailprogramma is geopend.';
+});
+</script>
+</body>
+</html>
